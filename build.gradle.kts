@@ -13,7 +13,7 @@ plugins {
 group = "io.github.sgtsilvio.gradle"
 
 metadata {
-    readableName = "Gradle ProGuard Plugin"
+    readableName = "ProGuard Gradle Plugin"
     description = "Gradle plugin to ease using ProGuard"
     license {
         apache2()
