@@ -13,6 +13,7 @@ plugins {
 group = "io.github.sgtsilvio.gradle"
 
 metadata {
+    moduleName = "$group.proguard"
     readableName = "ProGuard Gradle Plugin"
     description = "Gradle plugin to ease using ProGuard"
     license {
@@ -31,6 +32,7 @@ metadata {
 
 kotlin {
     jvmToolchain(25)
+    compilerOptions.moduleName = metadata.moduleName
 }
 
 tasks.compileKotlin {
@@ -54,8 +56,8 @@ repositories {
 gradlePlugin {
     plugins {
         create("proguard") {
-            id = "$group.$name"
-            implementationClass = "$group.$name.ProguardPlugin"
+            id = metadata.moduleName.get()
+            implementationClass = "${metadata.moduleName.get()}.ProguardPlugin"
             tags = listOf("proguard", "obfuscation")
             compatibility {
                 features {
