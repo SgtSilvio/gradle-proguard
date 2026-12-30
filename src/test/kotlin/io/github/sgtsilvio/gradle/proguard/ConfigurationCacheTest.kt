@@ -30,14 +30,14 @@ internal class ConfigurationCacheTest {
             }
             java {
                 toolchain {
-                    languageVersion.set(JavaLanguageVersion.of(11))
+                    languageVersion = JavaLanguageVersion.of(11)
                 }
             }
             val proguardJar = tasks.register("proguardJar", proguard.taskClass) {
                 addInput { classpath.from(tasks.jar) }
-                addOutput { archiveFile.set(base.libsDirectory.file("test-proguarded.jar")) }
+                addOutput { archiveFile = base.libsDirectory.file("test-proguarded.jar") }
                 jdkModules.add("java.base")
-                mappingFile.set(layout.buildDirectory.file("test-mapping.txt"))
+                mappingFile = layout.buildDirectory.file("test-mapping.txt")
                 rules.add("-keep class test.Main { public static void main(java.lang.String[]); }")
             }
             // copy inJars, libraryJars, outJars to check if they are compatible with the configuration cache

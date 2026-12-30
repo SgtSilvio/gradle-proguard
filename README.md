@@ -46,10 +46,10 @@ tasks.register("proguardJar", proguard.taskClass) {
         classpath.from(tasks.shadowJar)
     }
     addOutput {
-        archiveFile.set(base.libsDirectory.file("${project.name}-${project.version}-proguarded.jar"))
+        archiveFile = base.libsDirectory.file("${project.name}-${project.version}-proguarded.jar")
     }
     jdkModules.add("java.base")
-    mappingFile.set(base.libsDirectory.file("${project.name}-${project.version}-mapping.txt"))
+    mappingFile = base.libsDirectory.file("${project.name}-${project.version}-mapping.txt")
 
     rules.addAll(
         "-dontoptimize",

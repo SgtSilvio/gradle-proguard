@@ -33,18 +33,18 @@ internal class FilePathEscapingTest {
             }
             java {
                 toolchain {
-                    languageVersion.set(JavaLanguageVersion.of(11))
+                    languageVersion = JavaLanguageVersion.of(11)
                 }
             }
             tasks.register("proguardJar", proguard.taskClass) {
                 addInput { classpath.from(tasks.jar) }
-                addOutput { archiveFile.set(base.libsDirectory.file("test-proguarded.jar")) }
+                addOutput { archiveFile = base.libsDirectory.file("test-proguarded.jar") }
                 jdkModules.add("java.base")
-                configurationFile.set(layout.buildDirectory.file("test-config.txt"))
-                mappingFile.set(layout.buildDirectory.file("test-mapping.txt"))
-                seedsFile.set(layout.buildDirectory.file("test-seeds.txt"))
-                usageFile.set(layout.buildDirectory.file("test-usage.txt"))
-                dumpFile.set(layout.buildDirectory.file("test-dump.txt"))
+                configurationFile = layout.buildDirectory.file("test-config.txt")
+                mappingFile = layout.buildDirectory.file("test-mapping.txt")
+                seedsFile = layout.buildDirectory.file("test-seeds.txt")
+                usageFile = layout.buildDirectory.file("test-usage.txt")
+                dumpFile = layout.buildDirectory.file("test-dump.txt")
                 rules.add("-keep class test.Main { public static void main(java.lang.String[]); }")
             }
             """.trimIndent()
