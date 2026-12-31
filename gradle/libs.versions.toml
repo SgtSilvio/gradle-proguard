@@ -7,4 +7,4 @@ junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "jun
 [plugins]
 pluginPublish = { id = "com.gradle.plugin-publish", version = "2.2.1" }
 defaults = { id = "io.github.sgtsilvio.gradle.defaults", version = "0.3.0" }
-metadata = { id = "io.github.sgtsilvio.gradle.metadata", version = "0.7.0" }
+metadata = { id = "io.github.sgtsilvio.gradle.metadata", version = "0.8.0" }
